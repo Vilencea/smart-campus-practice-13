@@ -118,7 +118,7 @@ const CALC_MESSAGES: Record<
     `Start time must be strictly after the current time (now=${minutesToHHMM(now)} / ${now}). Start=${minutesToHHMM(start)} (${start}) is not allowed.`,
   TOO_LONG: ({ start, end }) => {
     const duration = end - start;
-    return `Duration is ${duration} minutes, which exceeds the ${MAX_DURATION}-minute maximum.`;
+    return `Duration is ${duration} minutes, which exceeds the ${MAX_DURATION}-minute maximum. Please reduce the booking duration to ${MAX_DURATION} minutes or less.`;
   },
   OVERLAP: ({ start, end, bookings }) => {
     const b = bookings.find((x) => start < x.end && end > x.start);
